@@ -10,8 +10,10 @@ ordered by how often the problem shows up in real reviews.
 - Out of scope: design, API shape and failure recovery (`CODE_ARCHITECTURE_REVIEW.md`).
   Tests, labels and comments that hold no information (`TAUTOLOGY_REVIEW.md`).
   Comment length and voice (the `unslop` step of the loop).
-- Read this file next to the `pf9-go-programmer:go-programmer` skill. This file
-  lists review gates and does not restate that skill's conventions.
+- This file is an extra checklist on top of the Go skill that the loop resolves
+  (project skill first, then `pf9-go-programmer:go-programmer`). It lists
+  review gates and does not restate the skill's conventions. On a conflict, the
+  skill wins.
 
 Tags show how often the problem was seen: **[frequent]**, **[occasional]**.
 

@@ -29,12 +29,27 @@ Each file has its own scope, so findings do not overlap.
 
 | File | Owns |
 |---|---|
-| `GO_REVIEW.md` | Go error handling, test mechanics, naming and layout |
+| `GO_REVIEW.md` | Go error handling, test mechanics, naming and layout. An extra checklist on top of the resolved Go skill |
+| `BASH_REVIEW.md` | Bash checks the Bash skill lacks. An extra checklist on top of the resolved Bash skill |
 | `CODE_ARCHITECTURE_REVIEW.md` | State modeling, boundaries, failure and recovery, API design, Kubernetes controllers and charts |
 | `TAUTOLOGY_REVIEW.md` | Tests, labels, comments and UI components that hold no information |
 
 The `doc-reviewer` agent in `agents/` reviews plan and doc files. It is
 read-only.
+
+## Language skills
+
+The Go and Bash passes review against language skills. The loop resolves each
+skill before dispatch and passes the reviewer the absolute path of its
+`SKILL.md` next to the guide path.
+
+1. Project: the repository's `CLAUDE.md` skill-routing table and
+   `.claude/skills/`.
+2. User level: `~/.claude/skills` and the installed plugin skills.
+3. Neither: the pass runs on its guide alone and says so in its report.
+
+Go test files also get the test skill. When a guide and a skill conflict, the
+skill wins. Every reviewer report names the skills it used, with their paths.
 
 ## Edit rules
 

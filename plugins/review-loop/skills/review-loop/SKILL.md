@@ -47,19 +47,22 @@ description: >
    - Changed files ending in `.org`, `.md` or `.html`.
    - Uncommitted files in the plans repository. If `./plans` is a symlink, run
      `git -C <resolved path> status --porcelain`.
-4. Note whether the changed files include `.go` files.
+4. Note whether the changed files include `.go` files, `_test.go` files, and
+   `.sh` or `.bash` files.
 
 ### 2. Run the reviews
 
 Run `/code-review <effort>` through the Skill tool and keep its findings.
 
-Then dispatch all of the following in one message, so they run at the same
+Resolve the language skills (next subsection), then dispatch all of the
+following in one message, so they run at the same
 time. Use a Sonnet-class agent for the guide passes, for example
 `sonnet-5-5-medium`.
 
 | Pass | Dispatch when | Reads |
 |---|---|---|
-| Go | the diff has `.go` files | `GO_REVIEW.md` |
+| Go | the diff has `.go` files | `GO_REVIEW.md`, the Go skill, and for `_test.go` files the test skill |
+| Bash | the diff has `.sh` or `.bash` files | `BASH_REVIEW.md` and the Bash skill |
 | Architecture | the diff has any code file | `CODE_ARCHITECTURE_REVIEW.md` |
 | Tautology | the diff has tests, comments, labels or UI components | `TAUTOLOGY_REVIEW.md` |
 | Docs | the doc list is not empty | agent `review-loop:doc-reviewer` |
@@ -67,13 +70,42 @@ time. Use a Sonnet-class agent for the guide passes, for example
 The guide files sit next to this `SKILL.md`. Pass each agent the absolute path
 from this skill's base directory.
 
+#### Resolve the language skills
+
+Resolve one skill per language pass before dispatch. Project skills come
+first, user-level skills second.
+
+1. Project: read the repository's `CLAUDE.md` for a skill-routing table, and
+   list `.claude/skills/*/SKILL.md` in the repository. A skill the table names
+   for the file kind wins. Without a table, match on the skill's description.
+2. User level: `~/.claude/skills/*/SKILL.md` and the installed plugin skills
+   under `~/.claude/plugins/cache/*/*/*/skills/*/SKILL.md`. Examples:
+   `pf9-go-programmer:go-programmer`, `writing-tests` and
+   `pf9-bash-programmer:bash-programmer`.
+3. Neither level has one: the pass runs on its guide alone. Its prompt says so,
+   and its report says that no language skill was found.
+
+| Pass | Skill to resolve |
+|---|---|
+| Go, non-test `.go` files | the Go skill |
+| Go, `_test.go` files | the Go skill, then the Go test skill |
+| Bash | the Bash skill |
+
+Pass the absolute path of each resolved `SKILL.md` to the reviewer, next to the
+guide path. A routing table can name several skills for one row, such as
+`go-programmer` then `go-unittest-writer`. Pass them all, in that order.
+
 Each guide-pass prompt contains facts only:
 
-- The base ref, the changed file list and the path to its guide file.
-- The instruction: read the guide, review only the changed files against that
-  guide, and stay inside the guide's scope.
+- The base ref, the changed file list, the path to its guide file and the
+  absolute paths of the resolved skills.
+- The instruction: read the guide and every resolved skill, then review only the
+  changed files against them, and stay inside the pass's scope. When the guide
+  and a resolved skill conflict, the skill wins. The guide is an extra checklist
+  on top of the skill.
 - The report format: `[SEVERITY] title`, `file:line`, evidence, problem, fix.
-  Severity is BLOCKER, MAJOR, MINOR or NIT.
+  Severity is BLOCKER, MAJOR, MINOR or NIT. The report opens with a line naming
+  the skills used and their paths, or "no language skill found".
 - A stop rule: report within about ten tool calls, and do not read vendored or
   third-party code.
 
@@ -130,6 +162,7 @@ The goal is to improve the guide files from what happened in this session.
    | Signal is about | File |
    |---|---|
    | Go mechanics, tests, naming | `GO_REVIEW.md` |
+   | Bash mechanics not covered by the Bash skill | `BASH_REVIEW.md` |
    | Design, API shape, failure handling | `CODE_ARCHITECTURE_REVIEW.md` |
    | Content that cannot be wrong or cannot fail | `TAUTOLOGY_REVIEW.md` |
 
