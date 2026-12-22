@@ -91,7 +91,7 @@ These are in `~/CLAUDE.md`. Apply them without being asked.
 - Never the phrase "why it matters"
 - No invented specifics. No "10+ years", no "hundreds of", unless the number came from Dhanush or from observable evidence
 - Comments explain why, not what, and never address the reader
-- Commit bodies state root cause and impact, not what the diff shows, and do not name exact function or test names
+- Commit bodies state the final effect first, then the root cause, not what the diff shows, and do not name exact function or test names
 
 ## Per-artifact
 
