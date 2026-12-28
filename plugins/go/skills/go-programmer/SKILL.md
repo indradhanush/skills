@@ -163,7 +163,7 @@ for _, tc := range testCases {
 }
 ```
 
-Table cases: a case struct with two or more fields goes on multiple lines, one field per line.
+Table cases: a case struct with one or two fields may stay on one line. More than two fields go on separate lines, one field per line.
 
 Field names in struct literals are lower-case Go identifiers (`name`, `input`, `want`) — not quoted JSON-style keys.
 
@@ -319,7 +319,7 @@ This is not readable. Exception: Maybe split if the line length is longer than 1
 
 ### Struct literals
 
-Always expand struct literals with 2 or more fields to one field per line.
+A struct literal with one or two fields may stay on one line. With more than two fields, always expand it to one field per line.
 
 Good:
 
@@ -338,10 +338,6 @@ Bad:
 ```go
 Port{Name: "http", PortMin: 80, PortMax: 80, Protocol: "tcp", RemoteAddressPool: "0.0.0.0/0"}
 ```
-
-Exception: table case literals follow the Tests rule (two fields may stay on one line).
-
-Single-field struct literals may stay on one line when the context is trivial (e.g. `metav1.ObjectMeta{Name: "foo"}`).
 
 
 ## Verification before claiming done
