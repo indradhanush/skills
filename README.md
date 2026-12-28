@@ -49,3 +49,23 @@ Trigger phrases: "/review-loop", "run the review loop".
 ```
 /plugin install review-loop@indradhanush-skills
 ```
+
+### go
+
+Go coding conventions (`go:go-programmer`) and a test-writing guide (`go:go-test-writer`).
+
+Trigger phrases: "write a Go function", "review this Go change", "write tests", "table-driven test".
+
+```
+/plugin install go@indradhanush-skills
+```
+
+### bash
+
+Bash scripting conventions (`bash:bash-programmer`): logging, strict mode, `jq`/`yq` parsing, `shellcheck` and `shfmt`.
+
+Trigger phrases: "write a bash script", "review this script", "parse this JSON in bash".
+
+```
+/plugin install bash@indradhanush-skills
+```

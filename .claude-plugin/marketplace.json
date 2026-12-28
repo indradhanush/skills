@@ -32,6 +32,16 @@
       "name": "review-loop",
       "source": "./plugins/review-loop",
       "description": "Code review loop: /code-review, language and architecture guide passes, tautology check, plan and doc review, comment cleanup, opt-in reinforcement of the guides"
+    },
+    {
+      "name": "go",
+      "source": "./plugins/go",
+      "description": "Go coding conventions and test-writing guide"
+    },
+    {
+      "name": "bash",
+      "source": "./plugins/bash",
+      "description": "Bash scripting conventions"
     }
   ]
 }
