@@ -20,8 +20,9 @@ available as `role:lead`.
   steps that need Dhanush, and for comparing two versions.
 - Places the lead below a `role:manager` session, when there is one. The
   lead then asks the manager before it uses a shared resource, such as the
-  deploy slot. It also checks in whenever its work changes, and
-  reports every slip that touches something shared. In full lead mode it tells the manager its goal before it
+  deploy slot. It also sends a short message when its work
+  changes stage, scope or subject, and reports every slip that touches
+  something shared. In full lead mode it tells the manager its goal before it
   plans.
 
 ## Requirements

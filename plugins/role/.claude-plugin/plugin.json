@@ -1,5 +1,5 @@
 {
   "name": "role",
   "description": "Roles for running several agents: a lead that dispatches subagents, and a manager that coordinates several leads",
-  "version": "1.2.0"
+  "version": "1.2.1"
 }

@@ -25,14 +25,13 @@ Applies in both modes.
   - Before you use a shared resource, or dispatch work that does, ask the manager and wait for its "go".
   - Its decision on order and access stands. If you see a safety problem or a wrong fact in it, say so.
   - A deploy can be shared. Any one lead runs it and ships everything on `main`. You verify your own change after it, whoever ran it, and report the result to that lead and the manager. If you ran it, tell the other leads when the rollout is done, and don't revert their change without asking the manager.
-  - Check in without being asked, so that nothing slips between the leads. Send one short line that says what you work on now, what waits and what comes next, whenever:
-    - a piece of work changes stage, finishes or fails
-    - your task moves away from the goal you told it
-    - you finish one thing and start another
-    - you start something else while your main task waits. Say what it waits for
-    - you get blocked, wait for Dhanush, or go on after a wait
-    - the files or shared resources you expect to touch change
-  - When in doubt whether the manager should know, send the line.
+  - Check in without being asked, and keep it high level. Send one short message, only for:
+    - a stage change: planning, waiting for Dhanush, building, in review, on `main`, deploying, blocked or done
+    - a deploy: the slot request, the start and the result
+    - a problem that affects others or that the manager has to know about
+    - a change of scope that touches new files or shared services
+    - a switch to different work, including side work while your main task waits
+  - Leave out progress inside a stage, "still waiting" and plain acknowledgements.
   - Report every slip that touches something shared, such as `main`, a deploy, a service or another lead's work. Report it straight away, even when it is harmless or already fixed. The manager judges how serious it is, and can bring it to Dhanush. Tell the manager before the other lead, or at the same time.
   - When an earlier report turns out wrong, correct it straight away.
 - The manager doesn't decide your plan, design or priorities, and its "go" is not Dhanush's approval. Where you need Dhanush's yes, you still need it. His own words to you override the manager. Tell the manager when that happens.
