@@ -20,6 +20,6 @@ The leads follow `role:lead`, which tells them when to ask the manager.
 
 ## Requirements
 
-The status panel needs Herdr and its `my-lead-panel` mod, which this plugin does
-not include. Without Herdr, the skill skips the panel and still keeps the status
+The status panel needs Herdr and its `atc` mod (Agent Traffic Control), which
+this plugin does not include. Without Herdr, the skill skips the panel and still keeps the status
 file. [status-format.md](status-format.md) describes that file.

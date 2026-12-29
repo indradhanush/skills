@@ -36,10 +36,12 @@ Open it at start:
 
 ```bash
 herdr-app do pane.split --direction right --pane <my-pane> \
-  --mod my-lead-panel \
+  --mod atc \
   --props '{"file":"/Users/sam/.local/state/lead-panel/acme/status.json","space":"<my-space-id>"}'
 herdr-app do pane.focus --pane <my-pane>
 ```
+
+To switch views, click Stage, Lead or Next step at the top of the panel, or pick `ATC: view by …` in the command palette.
 
 Update the file when:
 

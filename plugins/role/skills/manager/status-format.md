@@ -46,4 +46,4 @@
 - `live.items[].text`: shown as written.
 - `updated_at`: UTC, from `date -u +%Y-%m-%dT%H:%M:%SZ`.
 - An unknown `stage` or `version` is an error.
-- Lines show in file order. `waiting_for_user` items show in their own section at the top.
+- `waiting_for_user` and `blocked` items show at the top. Each view groups the rest and keeps file order within a group.
