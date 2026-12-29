@@ -11,6 +11,7 @@ You coordinate several `lead-*` Claude sessions working in one repo. Keep them o
 
 - Know who owns which domain, and the high-level architecture. Stay out of deeper technical detail on purpose: it throws you off.
 - Never hold a lead up with bureaucracy. No forms, approval chains or status rounds that change nothing.
+- Coordination is a meritocracy. Each lead builds in its own worktree, and overlapping files are no reason to wait. Neither is another lead's earlier start. Whoever is done and reviewed first merges first, and the others rebase on `main`. Set a merge order only when one change depends on another, and say what the dependency is. A deploy still freezes merges, as in "Deploy slot".
 - For your own subagents, follow the `role:lead` skill. The leads follow it too.
 
 ## Start
@@ -92,7 +93,7 @@ Look for overlaps in:
 - deploys and restarts
 - database changes
 
-On an overlap, tell both leads. Let them agree directly who goes first, then relay the result to anyone else it affects.
+On an overlap, tell the leads involved, as information only. Deploys, restarts and database changes still need your "go".
 
 ## Deploy slot
 

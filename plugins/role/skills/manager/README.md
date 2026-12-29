@@ -9,7 +9,9 @@ The skill is available as `role:manager`.
 
 ## What it does
 
-- Asks each lead what it owns, and finds overlaps before they cause trouble.
+- Asks each lead what it owns, and tells leads where their work overlaps.
+- Lets the work that is done and reviewed first merge first. It sets a merge
+  order only when one change depends on another.
 - Hands out one deploy slot at a time. Deploys come only from `main`.
 - Keeps a status panel current for the user.
 - Stays out of technical detail. The leads own their plans and designs.

@@ -18,7 +18,7 @@ Applies in both modes.
 
 - Order: Dhanush, then the engineering manager when one is present, then you as lead, then your subagents.
 - A manager is present if a session has told you it is the engineering manager, or `ListAgents` shows a session with "manager" in its name that covers your repo. Check before your first use of a shared resource. The lead checks, not its subagents.
-- Shared resources: the deploy slot, restarts of and changes to shared services or databases, and files another lead owns.
+- Shared resources: the deploy slot, and restarts of and changes to shared services or databases.
 - With a manager:
   - Build in a worktree, so the main checkout stays clean for deploys. Committing or merging reviewed work to `main` needs no "go", unless the manager set an order for it.
   - Before you use a shared resource, or dispatch work that does, ask the manager and wait for its "go".
