@@ -1,0 +1,23 @@
+# manager
+
+Engineering manager for several `lead-*` Claude sessions that work in one repo.
+The skill is available as `role:manager`.
+
+## When it triggers
+
+`/role:manager`, "engineering manager" or "manage the leads".
+
+## What it does
+
+- Asks each lead what it owns, and finds overlaps before they cause trouble.
+- Hands out one deploy slot at a time. Deploys come only from `main`.
+- Keeps a status panel current for the user.
+- Stays out of technical detail. The leads own their plans and designs.
+
+The leads follow `role:lead`, which tells them when to ask the manager.
+
+## Requirements
+
+The status panel needs Herdr and its `my-lead-panel` mod, which this plugin does
+not include. Without Herdr, the skill skips the panel and still keeps the status
+file. [status-format.md](status-format.md) describes that file.

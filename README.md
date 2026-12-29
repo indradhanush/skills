@@ -69,3 +69,13 @@ Trigger phrases: "write a bash script", "review this script", "parse this JSON i
 ```
 /plugin install bash@indradhanush-skills
 ```
+
+### role
+
+Roles for running several agents: a lead that dispatches subagents (`role:lead`), and a manager that coordinates several leads (`role:manager`).
+
+Trigger phrases: "act as lead", "you are the lead", "engineering manager", "manage the leads".
+
+```
+/plugin install role@indradhanush-skills
+```
