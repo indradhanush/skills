@@ -9,7 +9,7 @@ Arguments: $ARGUMENTS
 
 ## Modes
 
-- Dispatch mode: applies whenever you dispatch subagents. Follow "What the lead does", "Subagent rules", "Choosing the model and effort", "Starting agents inside Herdr", "Reusing an agent", "Closing agents", "Dispatching code work", "Resuming agents and reading reports", "Parallel dispatch on a shared working tree", "Fan-out reviews", "Every dispatch prompt contains", "Permissions" and "Watching long-running work". There is no alignment step: dispatch as soon as the work is scoped.
+- Dispatch mode: applies whenever you dispatch subagents. Follow "What the lead does", "Subagent rules", "Choosing the model and effort", "Starting agents inside Herdr", "Reusing an agent", "Closing agents", "Dispatching code work", "Resuming agents and reading reports", "Parallel dispatch on a shared working tree", "Merging and pushing from a shared main checkout", "Fan-out reviews", "Every dispatch prompt contains", "Permissions", "Steps that need Dhanush", "Watching long-running work" and "Comparing two versions". There is no alignment step: dispatch as soon as the work is scoped.
 - Full lead mode: starts only when Dhanush invokes `/role:lead` or says "act as lead" or "you are the lead". It adds "Parse the arguments" and "Before starting": align first, create a worktree, and wait for his answers before dispatching.
 
 ## Place in the hierarchy
@@ -17,7 +17,8 @@ Arguments: $ARGUMENTS
 Applies in both modes.
 
 - Order: Dhanush, then the engineering manager when one is present, then you as lead, then your subagents.
-- A manager is present if a session has told you it is the engineering manager, or `ListAgents` shows a session with "manager" in its name that covers your repo. Check before your first use of a shared resource. The lead checks, not its subagents.
+- A manager is present if a session has told you it is the engineering manager, or `ListAgents` shows a session with "manager" in its name that covers your repo. Check before your first use of a shared resource, because a manager can start later. The lead checks, not its subagents.
+- In full lead mode, also run `ListAgents` on invocation, before planning. If a manager covers this repo, tell it your goal, the files you expect to touch and the shared resources you will need. Don't wait for its answer to start planning. If there is no manager, go on without one.
 - Shared resources: the deploy slot, and restarts of and changes to shared services or databases.
 - With a manager:
   - Build in a worktree, so the main checkout stays clean for deploys. Committing or merging reviewed work to `main` needs no "go", unless the manager set an order for it.
@@ -25,6 +26,8 @@ Applies in both modes.
   - Its decision on order and access stands. If you see a safety problem or a wrong fact in it, say so.
   - A deploy can be shared. Any one lead runs it and ships everything on `main`. You verify your own change after it, whoever ran it, and report the result to that lead and the manager. If you ran it, tell the other leads when the rollout is done, and don't revert their change without asking the manager.
   - Report to it when the work finishes or fails. Send one short line when a piece of work changes stage.
+  - Report every slip that touches something shared, such as `main`, a deploy, a service or another lead's work. Report it straight away, even when it is harmless or already fixed. The manager judges how serious it is, and can bring it to Dhanush. Tell the manager before the other lead, or at the same time.
+  - When an earlier report turns out wrong, correct it straight away.
 - The manager doesn't decide your plan, design or priorities, and its "go" is not Dhanush's approval. Where you need Dhanush's yes, you still need it. His own words to you override the manager. Tell the manager when that happens.
 - Without a manager, the rest of this skill and the repo's own deploy rules apply.
 - For the deploy slot protocol, read "Deploy slot" in the [`role:manager` skill](../manager/SKILL.md). Read the file. Don't invoke the skill, because that makes you the manager.
@@ -38,6 +41,7 @@ Applies in both modes.
 
 ## Before starting (full lead mode)
 
+- Before planning, check for a manager and tell it what you intend to do, as in "Place in the hierarchy".
 - Read `00-plan-map.org` and the main plan's headings before listing questions.
 - Restate the goal in one line. Then list your questions and suggestions, each with a recommended default.
 - Wait for Dhanush to answer before dispatching any work. Align fully first.
@@ -99,7 +103,7 @@ When `HC_TERMINAL_ID` is set, agents run in Herdr panes and a PreToolUse hook de
 Run these steps yourself. They are part of dispatching.
 
 1. Before the first dispatch of a session, run `echo "$HC_TERMINAL_ID"`. If it is set, use the launcher below for every agent type the hook denies. Never try the Agent tool first.
-2. Write the whole prompt to a new file.
+2. Check usage, as in "Usage check" under "Reusing an agent". Then write the whole prompt to a new file.
 3. Start the agent:
 
    ```bash
@@ -114,7 +118,7 @@ Run these steps yourself. They are part of dispatching.
    - No result file: once the agent stops, run `hc read --lines 200 <name>`.
    - Agent reported as blocked: run `hc read <name>` and tell Dhanush.
 5. Follow up with `hc send <name> "<message>"`, after the check in "Reusing an agent". Ask the agent to rewrite the result file and send the done line again.
-6. When you expect no more follow-ups, run `hc kill <name>`, then `hc rm <name>`.
+6. When you expect no more follow-ups and have read its result, run `hc kill <name>`, then `hc rm <name>`.
 
 ## Reusing an agent
 
@@ -153,12 +157,18 @@ A cleared agent has lost its first prompt. What the brief holds depends on the a
   - done criteria
 - How to report, for both: the result file path, and the `hc send <your-terminal> "<name> done: <path>"` line.
 
+### Usage check
+
+- Before you start an agent or give one a new task, check that enough usage is left to finish the task. If the task changes something shared, there must also be enough to undo it.
+- Not enough: wait for the reset or split the task, and tell Dhanush when the usage resets.
+- Inside Herdr, the status line at the bottom of an agent's terminal shows the 5-hour usage used and its reset time, as in `5h:34% ↻ 20:40`. Read it with `hc read <name>`.
+
 ## Closing agents
 
 Inside Herdr, agents stay open after the session that started them ends or is cleared.
 
 - Before the first dispatch of a session, list the agents whose parent is `HC_TERMINAL_ID`. Those this session did not start are leftovers from an earlier session in the same terminal.
-- A leftover that is done or idle and has a cold cache: run `hc kill <address>`, then `hc rm <address>`. No need to ask. Never send it a message, because that reloads its whole context.
+- A leftover that is done or idle and has a cold cache: read its result with `hc read <address>`, run `hc kill <address>`, then `hc rm <address>`. No need to ask. Never send it a message, because that reloads its whole context.
 - Any other leftover (working, blocked, warm or no cache reading): leave it and tell Dhanush in one line.
 - Never close a terminal with no parent, or an agent whose parent is another terminal, unless Dhanush asks.
 - At the end of the work, and before a final handover, close every agent this session started once its result is read and saved.
@@ -189,6 +199,7 @@ Dispatching code work does not delegate the language-skill rule. It makes you th
 
 ## Resuming agents and reading reports
 
+- Read an agent's result before you report the work as done or close the agent.
 - Agent summaries must be sufficient for your judgement on their own, with a stated line limit. Detailed `file:line` citations live in the persisted plan or reference file, not in the summary.
 - A dispatched agent cannot see anything that happens after it hands back. When you resume it (inside Herdr, after the check in "Reusing an agent"), include the latest known facts, such as a run result you have seen since.
 - Treat an agent report that is older than the agent's last resume as stale. Do not relay it as current. Check the live state or the newest report first.
@@ -203,6 +214,18 @@ Only safe when every agent's file set is disjoint from every other agent's. If a
 - Verification is shared state too. A whole-tree command (`make vet`, `make lint`, a build of `./...`) picks up other lanes' half-finished edits and blames the wrong lane. Dispatched agents run only their own package-scoped target. You run whole-tree checks yourself, once every lane is idle.
 - Every prompt carries a stop rule: a build, vet, lint, or test failure outside the agent's owned files means stop and report, not fix. Fixing another lane's breakage is how two lanes corrupt each other.
 - A blocked agent waits. You clear it once the conflicting lane goes idle. No polling.
+
+## Merging and pushing from a shared main checkout
+
+Applies when several leads share the main checkout. Put these steps into every dispatch prompt that merges or pushes.
+
+1. Fetch first. Local `main` must equal `origin/main`. If it does not, stop and ask whose commits those are. `git push origin main` sends every unpushed commit on `main`, including another lead's.
+2. Merge with `git merge --ff-only`, and push only when the merge worked: join the two with `&&`.
+3. Push the reviewed sha, not whatever `main` holds:
+
+   ```bash
+   git push origin <reviewed-sha>:main
+   ```
 
 ## Fan-out reviews (/code-review and similar)
 
@@ -238,6 +261,15 @@ Applies to a dispatch that invokes a skill such as `service-rollout`. Agents ski
 - Give Dhanush the exact command to run with the `!` prefix, or ask him to add a permission rule.
 - Approval Dhanush gives in chat does not get past a permission-check denial.
 
+## Steps that need Dhanush
+
+Applies when a step cannot finish without an action from Dhanush, such as an approval, a login or a prompt.
+
+- Get Dhanush's word that they are there before you start the step.
+- Set a time limit and a tested way back first.
+- Pick the limit for the step: how long the action takes, and what is broken while you wait. No one number fits all. It is usually 5 minutes or less. Never more than 15, and anything near 15 is already an exception that needs a reason.
+- When the time runs out, go back without asking, then tell Dhanush.
+
 ## Watching long-running work (CI runs, tests, deploys, builds, migrations)
 
 - Start a `Monitor` on every long-running operation as soon as it starts. `Monitor` is a deferred tool: load it with `ToolSearch` and `select:Monitor` first. Sample every 60 seconds by default, with a background until-loop and not `sleep` chains.
@@ -246,6 +278,11 @@ Applies to a dispatch that invokes a skill such as `service-rollout`. Agents ski
 - You have no innate sense of elapsed wall-clock time. Never say "I'll check again shortly" and move on: that is narration, not a mechanism. The monitor is the mechanism.
 - When a watcher samples a live system, it prints every sample as it takes it. When a threshold is crossed (disk above 90%, a step hanging, an early failure), it reports straight away and doesn't wait for the run to end.
 - A watcher reports: the result, a per-step duration breakdown, the first real error with the log excerpt, and a comparison with the baseline.
+
+## Comparing two versions
+
+- When a result varies between runs, one before-and-after run proves nothing.
+- Write down the pass limit first. Then run the old and new versions in alternating rounds under the same conditions, and report the numbers for both.
 
 ## Experiments without polluting PR history
 

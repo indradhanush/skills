@@ -14,9 +14,15 @@ available as `role:lead`.
 
 - Sets the rules for dispatch prompts, model choice, code work, parallel lanes,
   reviews and watching long runs.
+- Requires a usage check before an agent starts or gets a new task, and reading
+  an agent's result before the work is reported as done.
+- Sets the steps for merging and pushing from a shared `main` checkout, for
+  steps that need Dhanush, and for comparing two versions.
 - Places the lead below a `role:manager` session, when there is one. The
   lead then asks the manager before it uses a shared resource, such as the
-  deploy slot.
+  deploy slot. It also reports to the manager every slip that touches
+  something shared. In full lead mode it tells the manager its goal before it
+  plans.
 
 ## Requirements
 
